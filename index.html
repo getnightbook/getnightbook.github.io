@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightbook</title>
+<meta name="claude:search" content="A one-page website for Nightbook, booking software for nightclubs. It explains table and booth bookings on a floor plan, guest lists, online deposits through Stripe and confirmation texts, and includes refund and dispute rules, text message terms, a privacy policy and contact details. Dark night-time design with tall condensed headings, pink accents and a drawn phone showing a club floor plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: night ground #0d0b10, raised #17141c, line #2c2733, ink #f4f1f6, muted #b6aebd, one accent pink #f03cd6. Anton titles, Hanken Grotesk text. */
+:root{color-scheme:dark;--bg:#0d0b10;--up:#17141c;--up2:#211d28;--line:#2c2733;--ink:#f4f1f6;--mute:#b6aebd;--pink:#f03cd6;--pinkdim:#3a1636}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,"Impact","Arial Narrow",sans-serif;font-weight:400;line-height:1.05;letter-spacing:.005em;margin:0}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--ink);text-decoration-color:var(--pink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(13,11,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.02em}
+.mark svg{flex:none}
+nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0;font-size:15px;font-weight:600;flex-wrap:wrap;justify-content:flex-end}
+nav ul a{text-decoration:none;color:var(--mute);padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:560px){nav ul li.hide{display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Nightbook home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="3" width="28" height="25" rx="6" fill="#211d28" stroke="#2c2733"/><path d="M19.5 9.5a6.5 6.5 0 1 0 3 11.8 7.5 7.5 0 0 1-3-11.8z" fill="#f03cd6"/><rect x="7" y="1" width="3" height="6" rx="1.5" fill="#f4f1f6"/><rect x="20" y="1" width="3" height="6" rx="1.5" fill="#f4f1f6"/></svg>
+      Nightbook
+    </a>
+    <ul>
+      <li class="hide"><a href="#product">What it does</a></li>
+      <li class="hide"><a href="#deposits">Deposits</a></li>
+      <li class="hide"><a href="#refunds">Refunds</a></li>
+      <li><a href="#texts">Texts</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,96px);text-transform:none}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pink);color:#160512;font-weight:700;text-decoration:none}
+.btn:hover{background:#ff5ae3}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.ghost:hover{border-color:var(--mute)}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block}
+.sample{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:460px;margin:0 auto;width:100%}}
+</style>
+<header id="top" class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Booking software for nightclubs</h1>
+      <p class="lede">Nightbook gives a venue's staff one app for table and booth reservations, guest lists, online deposits and confirmation texts. Guests get a clear text with a link, pay their deposit by card, and staff see every booking on the club's own floor plan.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:getnightbook@gmail.com?subject=Nightbook">Email Nightbook</a>
+        <a class="ghost" href="#product">See what it does</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 460 520" role="img" aria-label="A phone showing a nightclub floor plan with Booth 4 selected, a paid deposit, and a confirmation text beside it">
+        <!-- floor shadow -->
+        <ellipse cx="215" cy="500" rx="150" ry="12" fill="#000" opacity=".45"/>
+        <!-- phone body -->
+        <rect x="70" y="14" width="290" height="480" rx="40" fill="#1d1a22"/>
+        <rect x="70" y="14" width="290" height="480" rx="40" fill="none" stroke="#3a3442" stroke-width="2"/>
+        <path d="M110 16h210" stroke="#4a4354" stroke-width="2" stroke-linecap="round"/>
+        <rect x="82" y="26" width="266" height="456" rx="30" fill="#0f0d13"/>
+        <rect x="178" y="36" width="74" height="18" rx="9" fill="#000"/>
+        <!-- app header -->
+        <text x="104" y="84" fill="#b6aebd" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="600">Friday, January 9</text>
+        <text x="104" y="110" fill="#f4f1f6" font-family="Anton,Impact,sans-serif" font-size="24">Floor plan</text>
+        <!-- room -->
+        <rect x="100" y="126" width="230" height="200" rx="14" fill="#17141c" stroke="#2c2733"/>
+        <!-- DJ booth -->
+        <rect x="170" y="136" width="90" height="26" rx="6" fill="#26222d"/>
+        <text x="215" y="153" text-anchor="middle" fill="#b6aebd" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="700">DJ</text>
+        <!-- dance floor -->
+        <rect x="160" y="182" width="110" height="74" rx="8" fill="none" stroke="#3a3442" stroke-dasharray="4 5"/>
+        <text x="215" y="223" text-anchor="middle" fill="#6f6778" font-family="Hanken Grotesk,sans-serif" font-size="11">Dance floor</text>
+        <!-- booths left -->
+        <g font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+          <rect x="110" y="172" width="38" height="34" rx="8" fill="#26222d"/><text x="129" y="193" fill="#b6aebd">1</text>
+          <rect x="110" y="214" width="38" height="34" rx="8" fill="#26222d"/><text x="129" y="235" fill="#b6aebd">2</text>
+          <rect x="110" y="256" width="38" height="34" rx="8" fill="#26222d"/><text x="129" y="277" fill="#b6aebd">3</text>
+          <!-- booths right, 4 selected -->
+          <rect x="282" y="172" width="38" height="34" rx="8" fill="#f03cd6"/><text x="301" y="193" fill="#160512">4</text>
+          <rect x="282" y="214" width="38" height="34" rx="8" fill="#26222d"/><text x="301" y="235" fill="#b6aebd">5</text>
+          <rect x="282" y="256" width="38" height="34" rx="8" fill="#26222d"/><text x="301" y="277" fill="#b6aebd">6</text>
+          <!-- bar -->
+          <rect x="160" y="270" width="110" height="20" rx="6" fill="#211d28"/>
+          <text x="215" y="284" fill="#6f6778" font-weight="600">Bar</text>
+        </g>
+        <!-- selected booking card -->
+        <rect x="100" y="342" width="230" height="122" rx="16" fill="#211d28"/>
+        <rect x="100" y="342" width="230" height="122" rx="16" fill="none" stroke="#f03cd6" stroke-opacity=".55"/>
+        <text x="118" y="372" fill="#f4f1f6" font-family="Anton,Impact,sans-serif" font-size="22">Booth 4</text>
+        <text x="118" y="394" fill="#b6aebd" font-family="Hanken Grotesk,sans-serif" font-size="12">Jordan M., 6 guests, 11:00 PM</text>
+        <line x1="118" y1="408" x2="312" y2="408" stroke="#2c2733"/>
+        <text x="118" y="434" fill="#b6aebd" font-family="Hanken Grotesk,sans-serif" font-size="12">Deposit</text>
+        <text x="118" y="452" fill="#f4f1f6" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="700">$100.00</text>
+        <rect x="246" y="428" width="66" height="24" rx="12" fill="#3a1636"/>
+        <text x="279" y="444" text-anchor="middle" fill="#ff8aee" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="700">Paid</text>
+        <!-- text message bubble -->
+        <g>
+          <path d="M268 30h176a12 12 0 0 1 12 12v78a12 12 0 0 1-12 12H300l-14 14v-14h-18a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12z" fill="#f4f1f6"/>
+          <text font-family="Hanken Grotesk,sans-serif" font-size="12.5" fill="#1d1a22">
+            <tspan x="272" y="54" font-weight="700">Booth 4 is held for you</tspan>
+            <tspan x="272" y="74">Pay your $100 deposit</tspan>
+            <tspan x="272" y="92">by 9 PM to confirm.</tspan>
+            <tspan x="272" y="116" fill="#a01a8e" font-weight="700">Tap to pay</tspan>
+          </text>
+        </g>
+      </svg>
+      <p class="sample">Example booking for illustration</p>
+    </div>
+  </div>
+</header>
+
+<style>
+#product{background:var(--up);border-block:1px solid var(--line)}
+.sec-h{font-size:clamp(34px,4.6vw,56px);margin-bottom:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.feat div{padding-top:18px;border-top:2px solid var(--line)}
+.feat div:first-child{border-top-color:var(--pink)}
+.feat p{color:var(--mute);font-size:16px;margin:0}
+</style>
+<section id="product" class="band">
+  <div class="wrap">
+    <h2 class="sec-h">One app for the whole night</h2>
+    <p class="lede">Nightbook is built for the people running a club: managers, hosts, servers and promoters. Everyone works from the same map, calendar and booking forms, with actions limited by their role.</p>
+    <div class="feat">
+      <div><h3>Bookings on your floor plan</h3><p>Reserve booths and tables on a map of the venue, see who is seated where, and assign servers.</p></div>
+      <div><h3>Guest lists</h3><p>Collect guest list sign-ups for each event and check guests in at the door.</p></div>
+      <div><h3>Deposits paid online</h3><p>Send a guest a secure payment link. They pay the deposit by card through Stripe, and staff see it marked paid.</p></div>
+      <div><h3>Texts and email</h3><p>Guests get booking confirmations and deposit links by text and email, and can reply with questions.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden;counter-reset:s}
+.steps li{background:var(--bg);padding:26px 22px;counter-increment:s}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--pinkdim);color:#ff8aee;font-weight:700;margin-bottom:14px}
+.steps h3{font-size:18px}
+.steps p{color:var(--mute);font-size:16px;margin:0}
+.note{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}
+.note p{color:var(--mute);font-size:16px}
+.note strong{color:var(--ink)}
+</style>
+<section id="deposits" class="band">
+  <div class="wrap">
+    <h2 class="sec-h">How deposits work</h2>
+    <p class="lede">Deposits are paid to the venue, not to Nightbook. Each venue connects its own Stripe account, so its money goes straight to its own bank.</p>
+    <ol class="steps">
+      <li><h3>Staff send a link</h3><p>A manager requests a deposit on a booking and Nightbook texts or emails the guest a payment link.</p></li>
+      <li><h3>The guest pays</h3><p>The guest sees the deposit and a separate booking fee before paying by card on a Stripe-hosted page.</p></li>
+      <li><h3>The venue is paid</h3><p>The deposit goes to the venue's Stripe account. Nightbook receives only the booking fee.</p></li>
+      <li><h3>Staff confirm</h3><p>Staff still approve every booking. A paid deposit never confirms a booking on its own.</p></li>
+    </ol>
+    <div class="note">
+      <p><strong>Card security.</strong> Payments are processed by Stripe. Nightbook never sees or stores full card numbers.</p>
+      <p><strong>Customer service.</strong> Email getnightbook@gmail.com about a payment, a booking fee or this website. We reply within two business days.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#refunds{border-top:1px solid var(--line)}
+.pol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.pol div{padding-top:18px;border-top:2px solid var(--line)}
+.pol p{color:var(--mute);font-size:16px;margin:0 0 10px}
+</style>
+<section id="refunds" class="band">
+  <div class="wrap">
+    <h2 class="sec-h">Refunds, cancellations and disputes</h2>
+    <p class="lede">Effective December 22, 2026. Nightbook sells booking software and charges guests a booking fee; the deposit itself is paid to the venue.</p>
+    <div class="pol">
+      <div><h3>Deposits</h3><p>Each venue sets its own deposit, refund and cancellation policy. It is shown to you before you pay. Ask the venue you booked with about refunding a deposit.</p></div>
+      <div><h3>Booking fee</h3><p>The booking fee is non-refundable, including when a booking is cancelled, because it covers card processing and the Nightbook service.</p></div>
+      <div><h3>Cancelling your booking</h3><p>To cancel or change a booking, reply to your confirmation text or contact the venue. Whether your deposit is returned depends on the venue's policy and how close to the booking you cancel.</p></div>
+      <div><h3>Disputes</h3><p>If something is wrong with a charge, contact the venue or email getnightbook@gmail.com first and we'll help sort it out. Card disputes on deposits are handled through the venue's Stripe account.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.legal{background:var(--up);border-top:1px solid var(--line)}
+.legal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.legal h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:10px}
+.legal h3{font-size:16px;margin-top:22px}
+.legal p,.legal li{color:var(--mute);font-size:16px}
+.legal ul{padding-left:20px;margin:0 0 14px}
+.legal li{margin-bottom:6px}
+.eff{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.legal .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band legal">
+  <div class="wrap">
+    <article id="texts">
+      <h2>Text message terms</h2>
+      <p class="eff">Effective December 22, 2026</p>
+      <p>Nightbook sends text messages on behalf of the venue you booked with, about your reservation only.</p>
+      <h3>What you'll get</h3>
+      <ul>
+        <li>Booking confirmations and changes</li>
+        <li>Deposit payment links and reminders</li>
+        <li>Replies from venue staff when you text back about your booking</li>
+      </ul>
+      <p>We don't send marketing or promotional texts. How many messages you get depends on your booking. Message and data rates may apply.</p>
+      <h3>Opting out and help</h3>
+      <p>Reply <strong>STOP</strong> to stop receiving texts. Reply <strong>START</strong> to receive them again. Reply <strong>HELP</strong> for help, or email getnightbook@gmail.com.</p>
+      <p>Your phone number is used only to send these messages. It is never sold or shared for marketing. Carriers are not liable for delayed or undelivered messages.</p>
+    </article>
+    <article id="privacy">
+      <h2>Privacy policy</h2>
+      <p class="eff">Effective December 22, 2026</p>
+      <h3>What we collect</h3>
+      <p>When you book with a venue that uses Nightbook, we store your name, phone number, email, booking details (date, party size, table or booth, notes) and whether your deposit is paid. Card details are handled by Stripe; Nightbook never sees full card numbers.</p>
+      <h3>How it's used</h3>
+      <p>To manage your reservation, send your confirmation and deposit messages, and let venue staff contact you about your booking.</p>
+      <h3>Who sees it</h3>
+      <p>The venue you booked with, and the service providers that run Nightbook: Stripe (payments), Telnyx (text messages) and Google Firebase (hosting and data storage). We don't sell personal information.</p>
+      <h3>Keeping and deleting it</h3>
+      <p>Booking records are kept while the venue uses Nightbook so it can see your booking history. To see, correct or delete your information, email getnightbook@gmail.com.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+#contact{border-top:1px solid var(--line)}
+.end{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end}
+.end h2{font-size:clamp(38px,5.6vw,72px)}
+.addr{font-size:16px;color:var(--mute)}
+.addr a{font-size:20px;font-weight:700;color:var(--ink);display:inline-block;margin:6px 0 10px}
+footer{padding:24px max(5vw,16px) 32px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.end{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band">
+  <div class="wrap end">
+    <div>
+      <h2>Run your venue's bookings on Nightbook</h2>
+      <p class="lede" style="margin-top:16px">For a demo or pricing, email us and we'll get back to you.</p>
+    </div>
+    <div class="addr">
+      Email<br>
+      <a href="mailto:getnightbook@gmail.com">getnightbook@gmail.com</a><br>
+      Kitchener–Waterloo, Ontario, Canada
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nightbook. Operated by Julian Fordyce.</span>
+    <span><a href="#refunds">Refunds</a> &nbsp; <a href="#texts">Text message terms</a> &nbsp; <a href="#privacy">Privacy policy</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
